@@ -1,0 +1,78 @@
+# Exercise 1 — List basics
+artifacts = ["image.tar.gz", "image.ext4", "build.log", "manifest.json"]
+# Add "release_notes.txt" to the end
+artifacts.append("release_notes.txt")
+
+# Remove "build.log"
+# Print the last item
+artifacts.remove("build.log")
+# Exercise 2 — Dict access
+build = {
+    "version": "3.1.0",
+    "arch": "riscv64",
+    "status": "success",
+    "size_mb": 512
+}
+# Print the version
+print(build["version"])
+# Update status to "failed"
+build["status"] = "failed"
+# Add new key "build_date" with value "20260706"
+build["build_date"] = "20260706"
+
+# Check if "arch" exists in the dict
+if "arch" in build:
+    print("Exists")
+# Exercise 3 — Loop over dict
+config = {
+    "board": "TS4900",
+    "os": "Debian",
+    "kernel": "5.15.0",
+    "bootloader": "U-Boot"
+}
+# Print each key and value in format "key → value"
+for key,value in config.items():
+    print(f"key:{key},value:{value}")
+    
+# Exercise 4 — Dict of lists
+releases = {
+    "riscv64": ["image.tar.gz", "image.ext4", "manifest"],
+    "arm64":   ["image.tar.gz", "image.ext4"],
+    "x86_64":  ["image.tar.gz"]
+}
+
+# Print total number of artifacts across all architectures
+total = sum(len(files) for arch,files in releases.items())
+print("total is : ", total)
+
+# Exercise 5 — List comprehension with dict
+packages = [
+    {"name": "glibc",   "version": "2.35", "dev": False},
+    {"name": "busybox", "version": "1.35", "dev": True},
+    {"name": "openssl", "version": "3.0",  "dev": True},
+    {"name": "kernel",  "version": "5.15", "dev": False}
+]
+# Get names of all dev packages
+# Expected → ["busybox", "openssl"]
+dev_packages = [p["name"] for p in packages if p["dev"]]
+print("dev_packages = ", dev_packages)
+
+# Exercise 6 — Dict comprehension
+archs = ["riscv64", "arm64", "x86_64"]
+version = "2.1.0"
+# Build a dict mapping each arch to its tarball filename
+dict_mapping = {arch: f"tenstorrent-{arch}-{version}.tar.gz" for arch in archs}
+print(dict_mapping)
+# Expected → {"riscv64": "tenstorrent-riscv64-2.1.0.tar.gz", ...}
+
+# Exercise 7 — Combine everything
+build_results = [
+    {"arch": "riscv64", "status": "success", "size_mb": 512},
+    {"arch": "arm64",   "status": "failed",  "size_mb": 0},
+    {"arch": "x86_64",  "status": "success", "size_mb": 480},
+]
+# Get arch names of all successful builds
+# Expected → ["riscv64", "x86_64"]
+arch_names_for_succesful_builds = [build["arch"] for build in build_results if build["status"] == "success"]
+
+print(arch_names_for_succesful_builds)
