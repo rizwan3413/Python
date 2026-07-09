@@ -113,3 +113,62 @@ build_logs = [
 error_log_lines = [line.strip() for line in build_logs if "ERROR" in line]
 
 print(error_log_lines)
+
+
+# Creating
+files = ["image.tar.gz", "image.ext4", "build.log"]
+
+# Accessing
+files[0]   # → "image.tar.gz"
+files[-1]  # → "build.log" (last item)
+files[1:]  # → ["image.ext4", "build.log"] (slice from index 1)
+
+# Adding
+files.append("release_notes.txt")       # add to end
+files.insert(0, "manifest.json")        # add at index 0
+
+# Removing
+files.remove("build.log")               # remove by value
+files.pop()                             # remove last item
+files.pop(0)                            # remove by index
+
+# Useful operations
+len(files)                              # → count of items
+"image.ext4" in files                   # → True/False
+files.sort()                            # sort in place
+sorted(files)                           # returns new sorted list
+
+
+
+
+
+########Practise###########
+
+#Creating 
+file = ["image.tar.gz", image.ext4", "build.log"]
+
+#Acessing
+files[0] ---- First file in the list which is "image.tar.gz"
+
+files[-1]  ----- last item from the loist (build.log)
+
+files[1:] -------( creates a new list by skipping the first item or leaving the first item)
+
+#Adding
+files.append("release_notes.txt")  --- adding to end 
+
+files.insert(0, "manifest.json") ------- add to the index 0 (or the front)
+
+
+#Removing
+files.remove("build.log") ---remove by value
+files.pop() ------ remove the last item
+file.pop(0)  ---- remove using index
+
+len(files) --- count the number of items 
+"image.ext4" in files ---- True/False
+files.sort()   ----------- sort in place
+
+sorted(files) -------- returns a new list 
+
+
